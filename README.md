@@ -1,123 +1,162 @@
-<div align="center">
-  
-# 🩺 MediLogic AI
-**AI-Powered Medical Expert System Using Prolog & Python**
+# 🩺 MediLogic AI — Advanced Explainable Medical Expert System
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Python](https://img.shields.io/badge/Python-3.8%2B-green.svg)](https://www.python.org/)
-[![Prolog](https://img.shields.io/badge/SWI--Prolog-10.0%2B-red.svg)](https://www.swi-prolog.org/)
-[![Flask](https://img.shields.io/badge/Flask-Web%20App-black.svg)](https://flask.palletsprojects.com/)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Prolog](https://img.shields.io/badge/Logic-SWI--Prolog-red.svg?logo=prolog&logoColor=white)](https://www.swi-prolog.org/)
+[![Flask](https://img.shields.io/badge/Framework-Flask-black.svg?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![Docker](https://img.shields.io/badge/Deployment-Docker-blue.svg?logo=docker&logoColor=white)](https://www.docker.com/)
 
-</div>
+> **MediLogic AI** is a production-grade, thesis-level Expert System that bridges Symbolic AI (Logic Programming) with modern Web Architecture. It demonstrates advanced Knowledge Representation, Rule-Based Reasoning, and Explainable AI (XAI) to assist in medical diagnostic reasoning.
 
 ---
 
-## 📋 Project Description
-**MediLogic AI** is a professional, production-quality medical expert system that diagnoses diseases based on patient symptoms. It utilizes **SWI-Prolog** as an inference engine for logical rule-based reasoning, seamlessly integrated with a modern **Flask (Python)** web interface.
+## 🌟 Key Features
 
-This project was built to demonstrate core Artificial Intelligence concepts, specifically Knowledge Representation and Rule-Based Reasoning, making it ideal for academic submission or portfolio showcasing.
-
----
-
-## ✨ Features
-*   **🧠 Rule-Based Reasoning**: Accurately infers over 15 common diseases using a highly structured Prolog knowledge base.
-*   **⚙️ Advanced Inference Engine**: Uses Prolog's backward-chaining logic coupled with partial-match confidence scoring to handle complex, ambiguous symptom sets.
-*   **💻 Modern Web Interface**: A responsive, dark-themed Flask frontend built with Bootstrap, replacing traditional CLI/Tkinter limitations.
-*   **💡 Explanation System**: Provides a transparent "Why this diagnosis?" reasoning for every inferred disease.
-*   **💊 Treatment Recommendations**: Suggests immediate medical actions and basic treatments based on severity.
-*   **🐍 Python-Prolog Bridge**: Flawless integration between Python and Prolog using `pyswip`.
+- **🧠 Advanced Inference Engine**: Implements Certainty Factors (MYCIN-style) and fuzzy thresholding for probabilistic reasoning under uncertainty.
+- **🔍 Explainable AI (XAI)**: Generates human-readable reasoning traces, explaining *why* a diagnosis was reached and what evidence supports it.
+- **🚑 Emergency Triage**: Automatic "Red Flag" detection for life-threatening symptoms (e.g., chest pain, respiratory distress).
+- **🎨 Glassmorphism UI**: Premium, modern dashboard with dynamic Light/Dark modes and animated confidence gauges.
+- **🗄️ Clinical Persistence**: Built-in SQLAlchemy database to track patient history and longitudinal diagnosis sessions.
+- **🐳 Production Ready**: Fully containerized with Docker and automated CI/CD via GitHub Actions.
 
 ---
 
 ## 🏗️ System Architecture
 
-The project follows a clean, modular architecture separating the interface logic from the inference engine.
+MediLogic AI follows a **Modular Clean Architecture**, separating the symbolic reasoning layer from the presentation and service layers.
 
 ```mermaid
-graph TD;
-    User((User)) --> |Selects Symptoms| Frontend[HTML/JS Web Interface]
-    Frontend --> |POST /api/diagnose| Backend[Python Flask Server]
-    Backend --> |Asserts Facts| Bridge[pyswip Bridge]
-    Bridge --> |Queries Rules| Prolog[(Prolog Knowledge Base)]
-    Prolog --> |Inference Results| Bridge
-    Bridge --> |JSON Response| Backend
-    Backend --> |Dynamic UI Update| Frontend
+graph TD
+    User((User)) --> WebUI[Glassmorphism Frontend]
+    WebUI --> Flask[Flask API Layer]
+    Flask --> DB[(SQLite / PostgreSQL)]
+    Flask --> Service[Diagnosis Service]
+    Service --> Bridge[PySwip Bridge]
+    Bridge --> KB[Prolog Knowledge Base]
+    KB --> Rules[Certainty Factor Rules]
+    Rules --> XAI[Explanation Engine]
+    XAI --> Output[Diagnosis + Rationale]
+    Output --> Flask
 ```
 
-### Knowledge Base Structure
-The Prolog logic is split into three main components:
-1.  `knowledge_base.pl`: Contains dynamic facts, disease-to-symptom mappings, severity levels, and explanations.
-2.  `rules.pl`: Contains helper logic (e.g., `find_matched/2`, `confidence/2`) for rule evaluation.
-3.  `inference.pl`: Houses the primary `diagnose/1` predicate to aggregate and sort results by confidence.
+---
+
+## 🧬 AI & Reasoning Methodology
+
+Unlike simple decision trees, MediLogic AI uses **Certainty Factor Aggregation** to handle the inherent uncertainty of medical diagnosis.
+
+### 1. Certainty Factor (CF) Rules
+Each symptom-disease relationship is assigned a weight (CF) from $0.0$ to $1.0$.
+```prolog
+symptom_weight(flu, fever, 0.7).
+symptom_weight(flu, body_ache, 0.8).
+```
+
+### 2. Probabilistic Aggregation
+When multiple symptoms match, their CFs are aggregated using the MYCIN formula:
+$$CF_{combine}(CF_1, CF_2) = CF_1 + CF_2 - (CF_1 \times CF_2)$$
+This ensures that as more evidence accumulates, the confidence score asymptotically approaches 100%.
 
 ---
 
-## 🛠️ Technologies Used
-*   **SWI-Prolog**: Core logic, facts, and backward-chaining inference.
-*   **Python 3**: Application controller and logic bridge.
-*   **Flask**: REST API and Web Server.
-*   **pyswip**: The bridge module connecting Python and SWI-Prolog.
-*   **HTML/CSS/JS (Bootstrap 5)**: Frontend UI design.
+## 🛠️ Technology Stack
+
+- **Reasoning**: [SWI-Prolog](https://www.swi-prolog.org/)
+- **Backend**: Python 3.11, [Flask](https://flask.palletsprojects.com/)
+- **Database**: [SQLAlchemy](https://www.sqlalchemy.org/) (SQLite for portability)
+- **Frontend**: Bootstrap 5, Inter Font, Glassmorphism CSS
+- **Bridge**: [PySwip](https://github.com/yuce/pyswip)
+- **Deployment**: Docker, Docker Compose
 
 ---
 
-## 🚀 Installation & Usage
+## 🚀 Getting Started
 
 ### Prerequisites
-1.  **Python 3.8+** installed.
-2.  **SWI-Prolog** installed and added to your system `PATH`. [Download here](https://www.swi-prolog.org/Download.html).
+- [Python 3.11+](https://www.python.org/downloads/)
+- [SWI-Prolog](https://www.swi-prolog.org/download/stable) (Required for the logic engine)
 
-### Setup Instructions
-1. **Clone the repository:**
+### Installation
+
+1. **Clone the repository**
    ```bash
    git clone https://github.com/EngYahia25/MediLogic-AI.git
    cd MediLogic-AI
    ```
 
-2. **Install dependencies:**
+2. **Set up virtual environment**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # Windows: venv\Scripts\activate
+   ```
+
+3. **Install dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Run the Web Interface:**
+4. **Run the application**
    ```bash
-   python main.py
+   python backend/app.py
    ```
-   *Open `http://127.0.0.1:5000` in your web browser.*
-
-4. **(Optional) Run in CLI Mode:**
-   ```bash
-   python main.py --cli
-   ```
+   Visit `http://127.0.0.1:5000` in your browser.
 
 ---
 
-## 🔍 Example Interaction
+## 🐳 Docker Deployment
 
-**User Input (Symptoms):**
-`Fever`, `Dry Cough`, `Fatigue`, `Loss of Taste`
+For a production-grade setup without manual Prolog installation:
 
-**System Inference Pipeline:**
-1. Python asserts symptoms as facts into Prolog (`assertz(symptom(fever))`).
-2. Prolog evaluates `disease(D, Matched)` to find constraints matching the active facts.
-3. Prolog calculates the `confidence/2` based on matched vs total required symptoms.
-
-**Output Diagnosis:**
-*   **Disease:** COVID-19
-*   **Severity:** HIGH
-*   **Confidence Score:** 63%
-*   **Explanation:** "COVID-19 is caused by SARS-CoV-2. Loss of taste/smell combined with fever and dry cough are hallmark symptoms..."
-*   **Recommended Actions:** Isolate immediately, Monitor oxygen levels, Rest, Seek medical attention if breathing worsens.
+```bash
+docker-compose up --build
+```
+This will build the environment, install SWI-Prolog inside the container, and launch the service.
 
 ---
 
-## 🔮 Future Improvements
-*   **Database Integration**: Store patient diagnostic history using PostgreSQL or MongoDB.
-*   **Fuzzy Logic**: Implement fuzzy logic in Prolog to handle the severity of individual symptoms (e.g., "mild fever" vs "high fever").
-*   **Authentication**: Add user login for distinct Doctor / Patient views.
-*   **Expanded Knowledge Base**: Include hundreds of diseases with integration into standardized medical APIs.
+## 📂 Project Structure
+
+```text
+MediLogic-AI/
+├── backend/
+│   ├── api/             # Flask Blueprints & Routes
+│   ├── models/          # SQLAlchemy Database Models
+│   ├── services/        # Prolog Bridge & Business Logic
+│   ├── static/          # CSS, JS, and Assets
+│   ├── templates/       # HTML Templates
+│   └── app.py           # Application Entry Point
+├── prolog/
+│   ├── knowledge_base.pl # Diseases, Symptoms & Weights
+│   ├── rules.pl         # CF Aggregation Logic
+│   └── inference.pl     # Diagnosis & XAI Engine
+├── tests/               # Unit & Integration Tests
+├── Dockerfile           # Container Configuration
+└── docker-compose.yml   # Multi-service Orchestration
+```
 
 ---
-<div align="center">
-  <i>Developed for AI 406 – Knowledge Representation and Reasoning</i>
-</div>
+
+## 🎓 Academic Context
+
+This project was developed as part of a **University Graduation Thesis** focusing on the intersection of Symbolic AI and Modern Software Engineering.
+
+**Key Research Contributions:**
+- Implementation of non-boolean reasoning in clinical expert systems.
+- Design of a transparent, contrastive Explanation Engine for Symbolic Logic.
+- Bridging high-level logic programming with RESTful microservices.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+
+## 👥 Authors
+
+- **EngYahia25** - *Initial Work & Architecture* - [GitHub](https://github.com/EngYahia25)
+
+---
+
+<p align="center">
+  Built with ❤️ for AI Research and Medical Informatics.
+</p>
